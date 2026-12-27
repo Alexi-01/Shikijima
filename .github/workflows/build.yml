@@ -10,6 +10,6 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: unzip -o Shikijima.zip -d src && cd src && gradle assembleRelease
+      - run: unzip for z in update*.zip; do unzip -o $z -d src; done && -o Shikijima.zip -d src && cd src && gradle assembleRelease
       - run: cp src/app/build/outputs/apk/release/app-release.apk Shikijima.apk && gh release create "v$GITHUB_RUN_NUMBER" Shikijima.apk --title "Shikijima $GITHUB_RUN_NUMBER" --notes "Download Shikijima.apk and tap it to install."
         env: { GH_TOKEN: '${{ github.token }}' }
